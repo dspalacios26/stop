@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-radius: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Dragonfly.xyz inspired palette: Black, Orange, Technical Grey */
+  --background: hsl(0 0% 0%);
+  /* Pure Black */
+  --foreground: hsl(0 0% 90%);
+  /* Off-white for text */
+
+  --card: hsl(0 0% 3%);
+  --card-foreground: hsl(0 0% 90%);
+
+  --popover: hsl(0 0% 3%);
+  --popover-foreground: hsl(0 0% 90%);
+
+  --primary: hsl(18 100% 50%);
+  /* Vibrant Orange #FF4D00 */
+  --primary-foreground: hsl(0 0% 0%);
+
+  --secondary: hsl(0 0% 10%);
+  --secondary-foreground: hsl(0 0% 90%);
+
+  --muted: hsl(0 0% 15%);
+  --muted-foreground: hsl(0 0% 50%);
+
+  --accent: hsl(18 100% 50%);
+  --accent-foreground: hsl(0 0% 0%);
+
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(0 0% 98%);
+
+  --border: hsl(0 0% 20%);
+  --input: hsl(0 0% 10%);
+  --ring: hsl(18 100% 50%);
+
+  --radius: 0rem;
+  /* Sharp corners for technical feel */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF4D00;
 }

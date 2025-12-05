@@ -10,7 +10,7 @@ export interface StockSearchResult {
     name: string;
 }
 
-const API_KEY = process.env.NEXT_PUBLIC_FINNHUB_API_KEY || "d4ph5spr01qjpnav9720d4ph5spr01qjpnav972g";
+const API_KEY = process.env.NEXT_PUBLIC_FINNHUB_API_KEY || "";
 
 export async function searchStocks(query: string): Promise<StockSearchResult[]> {
     if (!query) return [];
